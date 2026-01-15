@@ -1,2 +1,173 @@
-# CHRONOSPIE
-​ChronosPie Mastery OS: O seu Centro de Comando tático. 🚀 ​Saia dos apps de tarefas comuns. Use Auditoria de Performance e Protocolos de IA para gerir sua alocação de tempo real. Sistema PWA instalável, visual Cyberpunk e Identity Rank. ​Domine cada ciclo. O tempo é o seu recurso mais escasso. ⚔️
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ChronosPie - realme Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root { --realme-yellow: #ffc915; --realme-bg: #000000; }
+        body { background: var(--realme-bg); color: #ffffff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .realme-card { background: #111111; border-radius: 28px; border: 1px solid #222; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .btn-realme { background: var(--realme-yellow); color: #000; font-weight: 800; border-radius: 18px; transition: 0.2s; }
+        .btn-realme:active { transform: scale(0.96); opacity: 0.9; }
+        .input-realme { background: #0a0a0a; border: 1px solid #222; border-radius: 16px; padding: 14px; color: white; width: 100%; outline: none; transition: 0.3s; }
+        .input-realme:focus { border-color: var(--realme-yellow); }
+        .page { display: none; transition: opacity 0.3s; }
+        .page.active { display: block; animation: fadeIn 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .nav-blur { background: rgba(15, 15, 15, 0.8); backdrop-filter: blur(12px); border-top: 1px solid rgba(255,255,255,0.05); }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <header class="p-6 flex justify-between items-center max-w-md mx-auto">
+        <div class="flex flex-col">
+            <span class="text-[10px] text-gray-500 font-bold tracking-[0.2em] uppercase text-left">Protocolo Ativo</span>
+            <h1 class="text-2xl font-black italic tracking-tighter">realme <span class="text-[#ffc915]">Chronos</span></h1>
+        </div>
+        <div class="w-10 h-10 rounded-2xl bg-[#ffc915] flex items-center justify-center shadow-[0_0_15px_rgba(255,201,21,0.3)]">
+            <span class="text-black font-black text-xl">R</span>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto px-4 pb-32">
+        <section id="page-app" class="page active space-y-6">
+            <div class="realme-card p-10 text-center relative overflow-hidden">
+                <div class="relative z-10">
+                    <canvas id="chart" class="mx-auto" style="max-width: 200px;"></canvas>
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 mt-2">
+                        <p id="pct" class="text-5xl font-black tracking-tighter">0%</p>
+                    </div>
+                </div>
+                <p class="text-[11px] text-[#ffc915] font-bold uppercase tracking-[0.3em] mt-6">Produtividade Diária</p>
+            </div>
+
+            <div class="realme-card p-6 space-y-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase ml-1">Nova Entrada</h3>
+                <input type="text" id="taskName" placeholder="Título da Atividade" class="input-realme">
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="relative">
+                        <input type="number" id="h" placeholder="00" class="input-realme text-center text-xl font-bold">
+                        <span class="absolute bottom-1 left-1/2 -translate-x-1/2 text-[9px] text-gray-500 font-bold uppercase">Horas</span>
+                    </div>
+                    <div class="relative">
+                        <input type="number" id="m" placeholder="00" class="input-realme text-center text-xl font-bold">
+                        <span class="absolute bottom-1 left-1/2 -translate-x-1/2 text-[9px] text-gray-500 font-bold uppercase">Minutos</span>
+                    </div>
+                </div>
+                <button onclick="add()" class="btn-realme w-full py-5 uppercase text-xs tracking-[0.2em] shadow-lg">Sincronizar Dados</button>
+            </div>
+
+            <div id="list" class="space-y-3"></div>
+        </section>
+
+        <section id="page-pro" class="page space-y-6">
+            <div class="realme-card p-8 text-center space-y-6">
+                <div class="inline-block p-3 bg-white/5 rounded-full mb-2">
+                    <svg class="w-8 h-8 text-[#ffc915]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                </div>
+                <h2 class="text-xl font-black italic">Auditoria de <span class="text-[#ffc915]">Dados</span></h2>
+                <p class="text-sm text-gray-400 leading-relaxed px-4">Para desbloquear o relatório detalhado de auditoria e métricas avançadas, realize o pagamento via PIX abaixo.</p>
+                
+                <div class="bg-black/50 p-6 rounded-3xl border border-white/5 space-y-4">
+                    <p class="text-xs text-[#ffc915] font-bold uppercase">Chave PIX (Copia e Cola)</p>
+                    <p class="text-lg font-mono font-bold break-all select-all">42613586893</p>
+                    <button onclick="copyPix()" class="w-full bg-white text-black py-3 rounded-xl font-black text-[10px] uppercase tracking-widest active:scale-95 transition-all">Copiar Chave</button>
+                </div>
+                <p class="text-[9px] text-gray-600 font-bold uppercase">O acesso será liberado após a verificação do sistema.</p>
+            </div>
+        </section>
+    </main>
+
+    <nav class="fixed bottom-8 left-8 right-8 h-20 nav-blur rounded-[2.5rem] flex justify-around items-center z-50 px-4">
+        <button onclick="tab('page-app')" class="flex flex-col items-center gap-1 group">
+            <div class="w-12 h-1 bg-[#ffc915] rounded-full mb-1 opacity-0 group-active:opacity-100 transition-all"></div>
+            <span class="text-[10px] font-black tracking-widest text-[#ffc915]">DASHBOARD</span>
+        </button>
+        <div class="h-8 w-[1px] bg-white/10"></div>
+        <button onclick="tab('page-pro')" class="flex flex-col items-center gap-1 group">
+            <div class="w-12 h-1 bg-[#ffc915] rounded-full mb-1 opacity-0 group-active:opacity-100 transition-all"></div>
+            <span class="text-[10px] font-black tracking-widest text-gray-500 group-active:text-[#ffc915]">AUDITORIA</span>
+        </button>
+    </nav>
+
+    <script>
+        let data = [];
+        let chart;
+
+        function tab(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function add() {
+            const name = document.getElementById('taskName').value;
+            const h = parseInt(document.getElementById('h').value || 0);
+            const m = parseInt(document.getElementById('m').value || 0);
+            const total = (h * 60) + m;
+            
+            if(name && total > 0) {
+                data.push({ n: name, v: total });
+                document.getElementById('taskName').value = '';
+                document.getElementById('h').value = '';
+                document.getElementById('m').value = '';
+                render();
+            }
+        }
+
+        function render() {
+            const list = document.getElementById('list'); 
+            list.innerHTML = '';
+            let totalMins = data.reduce((s, a) => s + a.v, 0);
+            let percent = Math.min(100, (totalMins/14.4)).toFixed(0);
+            document.getElementById('pct').innerText = percent + '%';
+            
+            data.slice().reverse().forEach(item => {
+                list.innerHTML += `
+                <div class="realme-card p-5 flex justify-between items-center border-l-4 border-l-[#ffc915]">
+                    <div class="flex flex-col">
+                        <span class="text-[9px] text-gray-500 font-bold uppercase mb-1">Registro</span>
+                        <span class="text-sm font-black uppercase tracking-tight">${item.n}</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs font-black text-[#ffc915]">${item.v} min</span>
+                    </div>
+                </div>`;
+            });
+            updateChart(totalMins);
+        }
+
+        function updateChart(total) {
+            const ctx = document.getElementById('chart').getContext('2d');
+            if(chart) chart.destroy();
+            chart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    datasets: [{
+                        data: [...data.map(a => a.v), Math.max(0, 1440-total)],
+                        backgroundColor: [...data.map(() => '#ffc915'), '#1a1a1a'],
+                        borderWidth: 0,
+                        hoverOffset: 0
+                    }]
+                },
+                options: {
+                    cutout: '82%',
+                    plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                    animation: { duration: 800 }
+                }
+            });
+        }
+
+        function copyPix() {
+            navigator.clipboard.writeText('42613586893');
+            alert('Chave PIX copiada para a área de transferência!');
+        }
+
+        // Inicializar gráfico vazio
+        updateChart(0);
+    </script>
+</body>
+</html>
